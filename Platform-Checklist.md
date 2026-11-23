@@ -7,22 +7,22 @@ One row per area. `active` = the platform has the capability and the checklist v
 
 | area | active | planned | page |
 |---|---:|---:|---|
-| access-security | 43 | 0 | [Checklist-access-security](Checklist-access-security) |
+| access-security | 45 | 0 | [Checklist-access-security](Checklist-access-security) |
 | ai | 15 | 1 | [Checklist-ai](Checklist-ai) |
 | api-backend | 33 | 0 | [Checklist-api-backend](Checklist-api-backend) |
 | approvals | 20 | 0 | [Checklist-approvals](Checklist-approvals) |
 | attachments-storage | 12 | 0 | [Checklist-attachments-storage](Checklist-attachments-storage) |
 | automation | 24 | 0 | [Checklist-automation](Checklist-automation) |
 | cli | 31 | 0 | [Checklist-cli](Checklist-cli) |
-| dashboards | 11 | 0 | [Checklist-dashboards](Checklist-dashboards) |
+| dashboards | 12 | 0 | [Checklist-dashboards](Checklist-dashboards) |
 | i18n | 8 | 0 | [Checklist-i18n](Checklist-i18n) |
-| identity-auth | 35 | 0 | [Checklist-identity-auth](Checklist-identity-auth) |
+| identity-auth | 38 | 0 | [Checklist-identity-auth](Checklist-identity-auth) |
 | integration-system | 27 | 0 | [Checklist-integration-system](Checklist-integration-system) |
 | platform-core | 47 | 0 | [Checklist-platform-core](Checklist-platform-core) |
-| records-forms | 51 | 2 | [Checklist-records-forms](Checklist-records-forms) |
+| records-forms | 55 | 2 | [Checklist-records-forms](Checklist-records-forms) |
 | search | 8 | 0 | [Checklist-search](Checklist-search) |
 | studio-authoring | 51 | 0 | [Checklist-studio-authoring](Checklist-studio-authoring) |
 | ux-conventions | 3 | 0 | [Checklist-ux-conventions](Checklist-ux-conventions) |
-| **total** | **419** | **3** | 16 areas |
+| **total** | **429** | **3** | 16 areas |
 
-419 active · 3 planned across 16 areas
+429 active · 3 planned across 16 areas

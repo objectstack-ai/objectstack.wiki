@@ -4,9 +4,9 @@
 
 Dashboards, reports, analytics
 
-11 active · 0 planned
+12 active · 0 planned
 
-## Active (11)
+## Active (12)
 
 | id | title | priority | status | personas |
 |---|---|---|---|---|
@@ -21,6 +21,7 @@ Dashboards, reports, analytics
 | `dashboards.cube-query` | The showcase_delivery analytics cube serves /api/v1/analytics/*: meta discovers its measures/dimensions, a query answers a known aggregate that reconciles against a direct /data aggregate, and an unwired analytics slot degrades honestly to 404 | P2 | active | seeded admin (admin@objectos.ai) |
 | `dashboards.analytics-exposure-gate-and-measure-aggregate` | Analytics on v18 asks each object's `enable` block and internal flags: a cube or dataset over an apiEnabled:false object is 404, an internal field as dimension / measure / filter is 400 even for admin, an unexposed configured cube is warned at boot and absent from /analytics/meta, and a dataset answer's measure column states its aggregate | P1 | active | seeded admin (admin@objectos.ai / admin123) — the Default Organization owner and platform admin on a fresh boot |
 | `dashboards.report-measure-drill-scope` | A report drill lists exactly the records its measure counted: the dataset answer names each measure's drill scope, a derived measure gets none, and the drawer and its Open in list carry the scope with the bucket | P2 | active | seeded admin (admin@objectos.ai / admin123): every step |
+| `dashboards.cross-object-where-engine-path` | An analytics where with a one-hop dotted leaf ('order.status') is served on the engine path: it equals the /data nested-relation filter, never selects an orphan detail, answers no rows on an empty parent match, serves more than 1,000 matching parents with the hand count rather than refuse or truncate, keeps four relationships, $not and $field refused, reads the parent as the caller, and answers a related field the caller cannot read 403 | P2 | active | admin (the seeded admin, admin@objectos.ai): authors the fixture and makes every admin call, reader: a member holding read on the parent object WITHOUT View All and with one parent field (secret_note) not readable, read and View All on the detail, and read on the controlled_by_parent detail |
 
 ## Other (2)
 
