@@ -4,9 +4,9 @@
 
 AI — agents, tools, skills, MCP
 
-15 active · 1 planned
+19 active · 2 planned
 
-## Planned (1)
+## Planned (2)
 
 The definition requires these capabilities and the platform does not verify them yet.
 They are skipped by every runner selector and reported as `planned` — never pass, fail or blocked.
@@ -14,8 +14,9 @@ They are skipped by every runner selector and reported as `planned` — never pa
 | id | title | priority | status | personas |
 |---|---|---|---|---|
 | `ai.pending-action-held-approval` | An AI pending action held for an approver shows as 'Waiting for approval' in the chat and the AI approvals inbox, and resolves when the approver decides | P2 | planned | a member whose AI tool call is held for approval, the approver who decides it |
+| `ai.agent-overstep-refusal-trace` | An agent's refused write leaves a trace an administrator can read: a run_action or record write that a permission, exposure or confirmation gate refuses writes one bounded audit row naming the agent, the person, the door and the refusal code | P1 | planned | an agent acting for a member over MCP (key or OAuth client) whose write is refused, the administrator who reads the audit log afterwards |
 
-## Active (15)
+## Active (19)
 
 | id | title | priority | status | personas |
 |---|---|---|---|---|
@@ -34,3 +35,7 @@ They are skipped by every runner selector and reported as `planned` — never pa
 | `ai.mcp-read-file-pdf-word-extraction` | read_file answers the text of a PDF and a Word document with its facts, stops a long extraction at the CPU-time budget with a note, refuses past the concurrent-reading cap with a retryable 503, and a malformed budget variable fails the boot naming it | P1 | active | admin holding an osk_ API key, over MCP HTTP, an operator booting the server |
 | `ai.mcp-tool-call-interceptor` | A host-installed MCP tool-call interceptor sees every call with its door, transport, name and principal, may deny one with a coded refusal the tool never runs past, is told of a call to an unregistered name, and a verdict it cannot render refuses the call as a server fault | P2 | active | admin holding an osk_ API key, over MCP HTTP, an operator with a local shell, over MCP stdio |
 | `ai.chat-answer-list-link` | An AI chat answer's list link opens the object list with the view and filter it names, and a link outside the closed list-link form is not turned into navigation | P2 | active | seeded admin (admin@objectos.ai / admin123), signed in through the form, in the AI chat |
+| `ai.mcp-answer-labels-units-source` | MCP read answers speak the business's words: a lookup group is named by its record's label, select groups come back in the declared option order, an amount names its currency, the answer carries a source line in the caller's language, and no internal field rides a write answer | P1 | active | seeded admin calling /api/v1/mcp with a personal osk_ key (identity-auth.api-key-ui-lifecycle mints one), a member whose language is zh-CN, calling with their own key, for the source line's language |
+| `ai.mcp-record-write-permission-and-confirmation` | An agent's record writes over MCP pass the same permissions as the REST door: an overstep is refused with the REST code and writes nothing, delete_record without the confirmation member deletes nothing, and a write through the OAuth door names the client as performer on behalf of the person | P1 | active | a restricted member (OWD-private object, own rows only) calling /api/v1/mcp with their own osk_ key, the same member through an OAuth client holding data:write (identity-auth.oauth-app-consent-loop registers one), seeded admin, for the REST controls and the audit read |
+| `ai.product-skill-claims-gates` | The published product skills are held to the platform: every identifier a skill table names exists, every schema member it presents as exhaustive is named, every marked example compiles against the current packages, and the generated skill references are in sync — each gate can go red | P1 | active | ci |
+| `ai.chat-question-card` | When the AI ends its turn on a clarifying question, a clickable question card takes the composer's place: one click answers with the next message, Skip gives the composer back with its draft, and the conversation shows the question collapsed | P1 | active | seeded admin (admin@objectos.ai / admin123), signed in through the form, in the AI chat |

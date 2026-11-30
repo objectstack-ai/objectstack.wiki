@@ -33,7 +33,7 @@ They are skipped by every runner selector and reported as `planned` — never pa
 | `records-forms.action-param-widgets` | Action params render their real widgets, and the param contract is enforced at dispatch | P1 | active | seeded admin (admin@objectos.ai / admin123) |
 | `records-forms.upload-guard-blocks-confirm` | Confirm stays disabled while a file param is still uploading; maxSize is enforced by a real oversized attempt | P2 | active | seeded admin (admin@objectos.ai / admin123) |
 | `records-forms.import-wizard-encoding-and-hints` | CSV import: GBK decode, required-field hint, legacy-fallback notice | P2 | active | seeded admin (admin@objectos.ai / admin123) |
-| `records-forms.action-location-matrix` | Action buttons surface at exactly their declared locations — list toolbar, list row, record header/more/related/section — and each dispatches for real | P1 | active | admin |
+| `records-forms.action-location-matrix` | Action buttons surface at exactly their declared locations — list, record (page and row), record_page (button or ⋯), record_row, record_related, record_section — and each dispatches for real | P1 | active | admin |
 | `records-forms.validation-rule-type-matrix` | All six validation-rule types enforce on the write path with their exact per-type error codes — and advisory severities flag without blocking | P1 | active | admin |
 | `records-forms.gantt-interactions` | Gantt is interactive, not a picture: drag persists, locked tasks survive auto-schedule, host veto restores | P2 | active | admin |
 | `records-forms.kanban-drag-persistence` | Kanban card drag across columns persists the group-field change server-side | P2 | active | admin |

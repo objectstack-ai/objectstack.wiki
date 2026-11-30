@@ -4,9 +4,9 @@
 
 REST / batch / formula / build-time gates
 
-33 active · 0 planned
+34 active · 0 planned
 
-## Active (33)
+## Active (34)
 
 | id | title | priority | status | personas |
 |---|---|---|---|---|
@@ -43,3 +43,4 @@ REST / batch / formula / build-time gates
 | `api-backend.client-sdk-namespace-address` | The client SDK names an item's package: automation.*, actions.invoke / invokeGlobal and meta.getItem take an optional namespace, send the qualified path the server reads, send the bare path unchanged without one, refuse before sending any path the router would read as another request, and hand a 409's candidates to the caller | P2 | active | an integrator calling the platform through @objectstack/client, signed in as the seeded admin (admin@objectos.ai / admin123) with client.auth.login: every call |
 | `api-backend.recycle-bin-delete-entry-restore` | A business-record delete keeps its rows in the recycle bin: the delete answer names the entry, GET /api/v1/data/:object/recycle-bin lists it with its cascade and retention, and POST …/recycle-bin/:entryId/restore writes every row back under its original id | P1 | active | seeded admin (admin@objectos.ai / admin123): every call |
 | `api-backend.recycle-bin-refusals-purge-empty` | Recycle-bin refusals and removals: a detail whose master is in the bin or purged answers 409 naming why, purge and empty remove entries for good, the listing's paging is declared, and a non-manager or anonymous caller is refused | P1 | active | seeded admin (admin@objectos.ai / admin123): every positive call, a contributor-bound member (the search:qa-contributor-bound-member recipe): the non-manager probes, an anonymous caller (no session): the 401 probe |
+| `api-backend.openapi-paths-answer-live` | The served OpenAPI document describes the live server: every built-in path it lists answers its documented method under the deployment's own API prefix, a declared api endpoint appears in it, and no documented operation answers the routing 404 or a 405 | P1 | active | seeded admin with a session or personal key (GET /openapi.json is behind the anonymous floor since v18: access-security.anonymous-floor-v18-doors) |

@@ -4,9 +4,9 @@
 
 Studio authoring — the admin/maker loop: packages, objects, views, record pages, draft→publish
 
-51 active · 0 planned
+50 active · 0 planned
 
-## Active (51)
+## Active (50)
 
 | id | title | priority | status | personas |
 |---|---|---|---|---|
@@ -41,7 +41,6 @@ Studio authoring — the admin/maker loop: packages, objects, views, record page
 | `studio-authoring.object-api-tab-curl` | The Data pillar's API tab is a truthful REST reference: five endpoints under /api/v1/data/OBJECT, an example body built from the object's draft fields that the write path accepts, and copied cURL commands that succeed once a token is put in | P2 | active | admin |
 | `studio-authoring.summary-field-authoring` | A summary (roll-up) field authored in Studio is held until it names its child object and function, offers only numeric child fields for sum and avg, and once published computes and recomputes from the children | P2 | active | admin |
 | `studio-authoring.api-written-keys-survive-studio-save` | A Studio save never drops what another door wrote: keys a draft carries that Studio has no control for — written through the metadata API — are still in the draft, byte for byte, after an unrelated Studio edit autosaves the same item | P1 | active | admin |
-| `studio-authoring.interfaces-create-dialogs` | The Interfaces create dialogs work end to end: Create app derives its identifier and scaffolds one menu entry per package object (none when the box is cleared), New dashboard / report / page write spec-valid drafts linked from the menu, a report without a dataset or a measure and an identifier already taken are refused in the dialog, and everything opens in the published app | P1 | active | admin (authors), admin as end user (opens the published app) |
 | `studio-authoring.dashboard-widget-and-filter-types` | A package dashboard renders every widget type the spec declares — those Studio offers and those written through the API — and every global-filter type renders its control and re-scopes the widgets bound to it; Studio's two widget-type entries offer the same set | P2 | active | admin (authors, then views the published board) |
 | `studio-authoring.report-authoring-options` | Reports authored in Studio render every report type from the same dataset — tabular, summary, matrix and joined — and their runtimeFilter, order and chart take effect in the published app, while a joined report refuses a chart and a block with no dataset | P2 | active | admin (authors, then views the published report) |
 | `studio-authoring.app-and-nav-properties` | App and menu-entry keys reach the running app: branding, areas and context selectors render; an entry's viewName, recordId / recordMode, filters, badge, requiresObject and visible each change what the entry does or who sees it; hidden takes an app off the switcher and nothing else — and Studio's menu-entry inspector edits them | P2 | active | admin (authors), member (sees the published app) |
@@ -54,7 +53,7 @@ Studio authoring — the admin/maker loop: packages, objects, views, record page
 | `studio-authoring.uninstalled-package-refused` | A write that names a package nobody installed is refused, for every metadata type as it already is for flows: the save door answers WRITABLE_PACKAGE_REQUIRED and stores nothing, publish-drafts on that id promotes nothing, and Studio opened on it says the package does not exist instead of rendering a writable builder | P1 | active | admin |
 | `studio-authoring.package-customize-restore-display` | Customize a read-only base's view, dashboard or report in Studio: the edit lands in <base>.custom as a declared override, every read serves it, the pair's export carries the declaration, and 'Restore package original' brings the base back | P1 | active | admin (holds manage_metadata; single posture), end user (renders the customized and the restored item) |
 | `studio-authoring.package-extension-field-c` | Add a field to a read-only base object in Studio: it is written as an extension in <base>.custom named xxx__c, a base field changes only within the display-property whitelist, and `__c` is refused outside a .custom pair | P1 | active | admin (holds manage_metadata; single posture) |
-| `studio-authoring.package-customization-counts-and-marks` | The Studio landing says 'n customized, m switched off' for each read-only base, and the All metadata lists mark the pair's items 'Customized' or 'Added' with an 'only customizations' filter — every number read from GET /packages/:id/customizations | P2 | active | admin |
+| `studio-authoring.package-customization-counts-and-marks` | Setup → Packages says 'n customized, m switched off' in each read-only base's detail, and the All metadata lists mark the pair's items 'Customized' or 'Added' with an 'only customizations' filter — every number read from GET /packages/:id/customizations | P2 | active | admin |
 | `studio-authoring.currency-home-amount-editor` | Studio's Home currency amount editor on a record-mode amount offers only the fields the engine can write, saves the three homeAmount pointers, and clears them | P2 | active | seeded admin (admin@objectos.ai / admin123): every step |
 | `studio-authoring.currency-field-repointed-refusal` | A save that re-points a stored record-mode amount's currencyField answers 409 DESTRUCTIVE_CHANGE with the currency_field_repointed finding, naming what it does to stored rows and the remedies, and force lifts it | P2 | active | seeded admin (admin@objectos.ai / admin123): every call |
 | `studio-authoring.action-preflight-authoring-refusals` | The action save door refuses a contradictory `preflight` at its located path: no params, beside execution 'aggregate', a hole outside the closed set (its own sentence for `${result.*}`), an undeclared param, an unclosed hole, a URL off this origin, a non-GET method, and each seed contradiction | P1 | active | seeded admin (admin@objectos.ai / admin123), over REST |
@@ -62,10 +61,11 @@ Studio authoring — the admin/maker loop: packages, objects, views, record page
 | `studio-authoring.page-api-binding-reread-after-action` | A page's `api`-bound elements read again after the page's own successful action: one more GET, the old rows kept while it is in flight, the new answer drawn in place; a failed action reads nothing | P2 | active | seeded admin (admin@objectos.ai / admin123), signed in through the form |
 | `studio-authoring.dataset-member-vocabulary` | A dataset member's synonyms and description: the save door refuses a repeated synonym, one another member answers to, an untrimmed or overlong one and an overlong description, Studio's dataset form edits both, and list_datasets matches a saved synonym | P2 | active | seeded admin (admin@objectos.ai / admin123), over REST and in Studio, the same admin holding an osk_ API key, over MCP HTTP |
 
-## Other (1)
+## Other (2)
 
 Neither a verified capability nor a declared gap — counted in neither column above.
 
 | id | title | priority | status | personas |
 |---|---|---|---|---|
 | `studio-authoring.packaged-display-class-direct-edit` | Packaged views and dashboards are 'yours to edit directly' (ADR-0126 Regime O): the designer live-edits the PACKAGED artifact, publish reaches the end user, reset-overlay returns the shipped base — while a Regime-C flow in the same surface stays locked | P2 | retired | admin (authors the overlay in the designer), end user (renders the published change) |
+| `studio-authoring.interfaces-create-dialogs` | The Interfaces create dialogs work end to end: Create app derives its identifier and scaffolds one menu entry per package object (none when the box is cleared), New dashboard / report / page write spec-valid drafts linked from the menu, a report without a dataset or a measure and an identifier already taken are refused in the dialog, and everything opens in the published app | P1 | retired | admin (authors), admin as end user (opens the published app) |

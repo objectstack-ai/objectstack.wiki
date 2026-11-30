@@ -4,9 +4,9 @@
 
 Integration & system services — connectors, webhooks, jobs, email templates, notifications
 
-27 active · 0 planned
+28 active · 0 planned
 
-## Active (27)
+## Active (28)
 
 | id | title | priority | status | personas |
 |---|---|---|---|---|
@@ -37,3 +37,4 @@ Integration & system services — connectors, webhooks, jobs, email templates, n
 | `integration-system.oracle-raw16-uuid-reference` | An Oracle RAW(16) key reads as a lower-case uuid, is filtered and written by that text, a reference over it resolves, and a comparand or written value that is not uuid text is refused | P2 | active | seeded admin (admin@objectos.ai / admin123), over REST |
 | `integration-system.mssql-federated-read-write` | A SQL Server datasource reads its tables as objects, matches a uniqueidentifier column in text operators by the lower-case text every read answers, keeps case-exact matching exact, and writes only under the double opt-in | P1 | active | seeded admin (admin@objectos.ai / admin123), over REST |
 | `integration-system.push-device-registry-and-relay-boot` | Mobile push: a device registers under the caller's session with its server origin, the push service boots on the hosted relay only where requires names push, and an air-gapped or unrequested push key says why at boot | P2 | active | seeded admin (admin@objectos.ai / admin123): the device calls, org member — created by the admin with POST /api/v1/auth/admin/create-user, password changed so the session is not held: the other-user DELETE, operator (local shell): the three scratch boots |
+| `integration-system.mapping-pull-sync-lossless` | A sync loses nothing: a job's pull of a mapping's connectorSource writes every record the source answered through the import runner, a re-run sends the watermark and duplicates nothing, a refused row is counted and named rather than dropped, and every pull leaves one sys_sync_run row with its counts | P1 | active | seeded admin, who reads the target object and sys_sync_run |

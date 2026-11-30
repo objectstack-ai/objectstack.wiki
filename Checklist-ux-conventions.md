@@ -4,12 +4,23 @@
 
 Cross-cutting UX conventions — every write answers, every disabled control explains itself, labels over machine names (console and Studio)
 
-3 active · 0 planned
+5 active · 1 planned
 
-## Active (3)
+## Planned (1)
+
+The definition requires these capabilities and the platform does not verify them yet.
+They are skipped by every runner selector and reported as `planned` — never pass, fail or blocked.
+
+| id | title | priority | status | personas |
+|---|---|---|---|---|
+| `ux-conventions.one-design-system-one-layout` | One design system, one layout: every console and Studio page an author gets without writing UI code draws from the same tokens, type scale, spacing and page frame, and a page that departs from them is caught before it ships | P1 | planned | an end user moving between list, record, dashboard and custom pages, an author who writes metadata only and accepts the result |
+
+## Active (5)
 
 | id | title | priority | status | personas |
 |---|---|---|---|---|
 | `ux-conventions.write-feedback` | Every user-initiated write answers visibly — success names what changed, a refusal says why, and a no-op claims nothing | P1 | active | admin (the platform admin seeded by --seed-admin), member (non-admin end user) for the record rows |
 | `ux-conventions.disabled-control-reason` | Every disabled control explains itself — the reason shows on hover and on keyboard focus, and is exposed as an accessible description | P1 | active | admin, member (non-admin) — for the disabled states only a non-privileged persona meets |
 | `ux-conventions.labels-over-machine-names` | Where a label exists users see the label — machine names, raw ids and spec paths appear only as secondary text | P1 | active | admin (Studio, Setup), member (console record surfaces) |
+| `ux-conventions.phone-main-operations` | The main operations work on a phone: at 390×844 with touch an end user signs in, opens an app's menu, finds a record in a list, opens it, edits and saves it and creates one — nothing pushes the page sideways, every control is a 44px target, and Back closes the drawer before it leaves the page | P1 | active | a member end user on a phone-sized touch screen (390×844, hasTouch) |
+| `ux-conventions.first-screen-lcp` | Common pages paint their first screen within 2.5 s: on a production build served over HTTPS with HTTP/2, signed in, on a cold cache, in desktop Chrome under Lighthouse's desktop profile, the median Largest Contentful Paint of 5 runs is at most 2.5 s on each of home, an object list and a record page | P1 | active | a signed-in user on desktop Chrome (on a production boot, the seeded admin with a password set by `os user set-password`, or any account signed up on that server: a production server refuses the dev seed password) |
