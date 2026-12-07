@@ -4,9 +4,9 @@
 
 Access, permissions, RLS/FLS, write-path guards
 
-45 active · 0 planned
+46 active · 0 planned
 
-## Active (45)
+## Active (46)
 
 | id | title | priority | status | personas |
 |---|---|---|---|---|
@@ -55,6 +55,7 @@ Access, permissions, RLS/FLS, write-path guards
 | `access-security.agent-ceiling-set-assignment-refusal` | The MCP agent ceiling sets (mcp_agent_data_read, mcp_agent_data_write, mcp_agent_restricted) reach no person through any door: a direct grant, a position definition saved at the metadata door (active or draft), a position assignment, a seed and the deployment baseline are each refused 400 VALIDATION_FAILED at the field that named the set, and an ordinary set passes every one of them | P1 | active | admin (the seeded admin): every write, a person P (any signed-up account): the holder every write targets, and the effective-permissions read |
 | `access-security.cbp-master-read-opt-in` | A controlled_by_parent detail that declares sharing.controlledByParent.writeRequiresMasterRead lets whoever reads its master insert, update and delete it under the detail's own grants; without read on the master an insert is refused 403 and a stored row is hidden 404; a detail without the key still asks edit on the master; and the save door refuses the key off a detail or beside ownerMayEdit | P2 | active | admin (the seeded admin, admin@objectos.ai): authors the fixture and makes every admin call, reader: a member holding a set with read and View All on the master and full CRUD on both details; reads the master row and cannot edit it, blind: a member holding full CRUD on both details and no grant on the master object, hidden: a member holding read without View All on the master, whose private OWD hides the admin's master row, and full CRUD on both details, looker: a member who reads the master (read and View All) and holds READ alone on the opted-in detail |
 | `access-security.position-renamed-holder-carry` | A position renamed with renamedFrom carries its holders to the new name on a hot install or upgrade and on the per-item publish door, with no restart: the holders keep their access, a holder of an untouched position stays as it was, a repeat is idempotent, and a package never claims another package's position holders | P2 | active | admin (the seeded admin, admin@objectos.ai): authors the fixture and makes every admin call, pu1: a member holding the position the upgrade renames, pu2: a member holding the CONTROL position, which no release renames, pu3: a member holding the authored package's position for the publish-door leg |
+| `access-security.setup-nav-role-audience` | Each Setup role is shown the groups and entries its gates allow, in the ruled order, and finds a renamed entry by its old name only where its gates let it open the entry | P2 | active | platform admin (the seeded dev admin, admin_full_access), auditor: a member holding setup.access and view_all_audit_log and no manage_platform_settings (the separation-of-duties audit officer setup.app.ts names on group_audit_data) |
 
 ## Other (1)
 

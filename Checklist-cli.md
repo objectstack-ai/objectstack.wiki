@@ -4,9 +4,9 @@
 
 CLI — os dev/build/migrate/verify/test boot, load, execution & exit-code contracts, scaffold first-run, flag/command error UX
 
-31 active · 0 planned
+32 active · 0 planned
 
-## Active (31)
+## Active (32)
 
 | id | title | priority | status | personas |
 |---|---|---|---|---|
@@ -34,6 +34,7 @@ CLI — os dev/build/migrate/verify/test boot, load, execution & exit-code contr
 | `cli.verify-derived-proof-families` | `os verify` gains five derived proof families on v18 — --reference-shapes, --delete-behaviors, --unique-scopes, --parent-write-reach, --dashboard-windows — each clean (exit 0) on the showcase with its report in --json, and non-zero on a planted defect | P2 | active | metadata author running the CLI in a scratch copy of the showcase app (no server needed) |
 | `cli.fresh-install-migrate-apply-first` | A fresh install whose first command is `os migrate apply` boots on its first `os serve` (18.1.0): the apply creates the tables on an empty database and writes the organization-ownership birth marker (the sys_migration row `adr-0131-organization-ownership`), so the serve reaches its serving line with no ownership refusal | P1 | active | operator (local shell) whose deploy script runs `os migrate apply` before the first `os serve` of a fresh install |
 | `cli.packageless-overlay-ceremony-and-close` | `os migrate packageless-overlays` previews, then with --apply --yes moves, each package-less overlay row of a shipped name into <base>.custom as a declared override; after it, a write naming no package — or naming the read-only base — onto that item is refused 403 NOT_OVERRIDABLE naming the pair | P1 | active | operator (runs the CLI against the deployment's database, server stopped), admin (the REST legs) |
+| `cli.stored-forms-census-and-precheck` | `os migrate stored-forms` lists, read-only, what the upgrade to the next protocol major does with each stored old-shape form row — kept, moved, folded, removed as an internal record form, left in place, or holding the upgrade — and whether the upgrade can switch | P1 | active | operator (runs the CLI against the deployment's database before upgrading) |
 | `cli.address-grammar-reserved-names` | The address grammar reserves its segments: a bucket 2/3 name led by _ is refused at defineStack and os validate; a namespace that spells a grammar literal is refused by os validate and os build (exit 1, no artifact) and at the running install door, while a package the boot registers keeps booting with a warning; and lint's namespace-prefix rule judges only capabilities and positions | P2 | active | developer at the CLI, admin (the seeded admin): the install leg |
 | `cli.migrate-stored-references` | os migrate stored-references reports every stored package reference the boot could not bind, read-only, and os migrate stored-references bind writes one reviewed row per run with its audit row, refusing a package that is not a candidate | P1 | active | operator at the CLI, pointed at the deployment's database |
 | `cli.serve-multi-replica-local-database-refusal` | os serve refuses to start several replicas declared on the redis cluster driver over a database local to each replica, naming a shared Postgres, before anything connects | P1 | active | an operator scaling a deployment to several replicas |
