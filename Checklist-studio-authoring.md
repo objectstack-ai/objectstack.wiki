@@ -4,7 +4,16 @@
 
 Studio authoring — the admin/maker loop: packages, objects, views, record pages, draft→publish
 
-49 active · 0 planned
+49 active · 1 planned
+
+## Planned (1)
+
+The definition requires these capabilities and the platform does not verify them yet.
+They are skipped by every runner selector and reported as `planned` — never pass, fail or blocked.
+
+| id | title | priority | status | personas |
+|---|---|---|---|---|
+| `studio-authoring.picklist-extension-add-option` | A customer adds a value to an installed package's shared picklist from Studio: Add option saves it into the package's customization pair as a picklist_extension item, both bound objects' forms offer it, a value without __c is refused, and the pair's export carries it | P2 | planned | seeded admin (a customer administrator of an environment where a package that declares a shared picklist is installed; adds the value in Studio), a member who fills in a record on each object bound to the list |
 
 ## Active (49)
 
@@ -44,7 +53,7 @@ Studio authoring — the admin/maker loop: packages, objects, views, record page
 | `studio-authoring.report-authoring-options` | Reports authored in Studio render every report type from the same dataset — tabular, summary, matrix and joined — and their runtimeFilter, order and chart take effect in the published app, while a joined report refuses a chart and a block with no dataset | P2 | active | admin (authors, then views the published report) |
 | `studio-authoring.app-and-nav-properties` | App and menu-entry keys reach the running app: branding, areas and context selectors render; an entry's viewName, recordId / recordMode, filters, badge, requiresObject and visible each change what the entry does or who sees it; hidden takes an app off the switcher and nothing else — and Studio's menu-entry inspector edits them | P2 | active | admin (authors), member (sees the published app) |
 | `studio-authoring.authored-page-slots-and-variables` | Pages authored in a package take the page model's full shape: a slotted record page renders its slot overrides on the object's records, and page variables of all six types drive visibleWhen on the rendered page — at first render and live as a writer changes them | P2 | active | admin (authors, then views the published pages) |
-| `studio-authoring.access-permission-set-lifecycle` | Permission sets are created, found and locked honestly in App Studio: the create page derives the identifier and refuses one already taken — published or draft — the list searches and shows its empty states, and on a read-only package New lands in its .custom pair while the packaged set offers no edit and the server refuses the forged write, and New similar on a packaged set copies it under a new name into that pair | P2 | active | admin |
+| `studio-authoring.access-permission-set-lifecycle` | Permission sets are created, found and locked honestly in App Studio: the create page derives the identifier and refuses one already taken — published or draft — the list searches and shows its empty states, and on a read-only package New lands in its .custom pair while the packaged set offers no edit and the server refuses the forged write, and Save as new on a packaged set copies it under a new name into that pair | P2 | active | admin |
 | `studio-authoring.access-facets-runtime` | The permission set page's facet tabs author what the runtime enforces: System features chips grant a capability a gated action checks, a Record scope rule (with its Test dry-run) scopes a member's reads and writes, and Menu visibility hides an app — from the member's app list and from the launcher alike | P1 | active | admin (authors the set), member M (holds it) |
 | `studio-authoring.access-owd-and-suggestions` | App Studio's Default sharing page and sharing suggestions do what they say: the OWD panel lists every package object, saves only the changed one and offers controlled-by-parent only with a master; a package's suggested set is granted to Everyone, revoked or dismissed on the set's page, with immediate effect | P2 | active | admin, member M (for the suggestion's runtime effect) |
 | `studio-authoring.no-entry-property-matrix` | Authorable keys Studio has no control for still work when another door writes them: per metadata type, each key written into a package draft through the metadata API is stored, served after publish and takes its runtime effect | P2 | active | admin (writes the keys), member (the runtime legs that need a non-admin: field requiredPermissions, fileAccessDelegate, defaultRowScope) |

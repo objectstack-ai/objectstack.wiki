@@ -4,7 +4,18 @@
 
 Access, permissions, RLS/FLS, write-path guards
 
-46 active · 0 planned
+46 active · 3 planned
+
+## Planned (3)
+
+The definition requires these capabilities and the platform does not verify them yet.
+They are skipped by every runner selector and reported as `planned` — never pass, fail or blocked.
+
+| id | title | priority | status | personas |
+|---|---|---|---|---|
+| `access-security.agent-background-run-account-ceiling` | A background agent run acts as its bound AI service account and as no one else, under the agent ceiling: it reads and writes only what that account’s own grants allow, a set raised to View All after assignment still shows it no other owner’s private record, and its writes name the account, the agent and the run | P1 | planned | the administrator who binds an AI service account to an agent and grants it, a member who owns a private record the account was never granted |
+| `access-security.agent-background-run-account-suspended` | A suspended or retired AI service account runs nothing in the background: a run about to start is skipped with the reason, a run in flight stops at its next data call, no other identity stands in, the save that triggered it succeeds, and saves made meanwhile are not replayed after reinstatement | P1 | planned | the administrator who suspends, reinstates or retires the account, a member whose save triggers the agent |
+| `access-security.agent-background-run-no-field-leak` | A background agent run shows its model and its write-back nothing from a field its account cannot read: the dispatch carries ids and no row, the run reads the record as the account, and a canary value in a hidden field appears in no model input, write-back, run row or log, even when the trigger condition reads that field | P1 | planned | the administrator who grants the account read on some fields of an object and not others, a member who saves a record holding a value in a field the account cannot read |
 
 ## Active (46)
 

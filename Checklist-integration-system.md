@@ -4,9 +4,9 @@
 
 Integration & system services — connectors, webhooks, jobs, email templates, notifications
 
-28 active · 0 planned
+29 active · 0 planned
 
-## Active (28)
+## Active (29)
 
 | id | title | priority | status | personas |
 |---|---|---|---|---|
@@ -17,6 +17,7 @@ Integration & system services — connectors, webhooks, jobs, email templates, n
 | `integration-system.connector-descriptor-audit` | Descriptor-only connector contracts are audited at boot: declared-with-actions-but-unregistered warns with names + remedy; enabled:false is the deliberate, quiet catalog opt-out | P2 | active | — |
 | `integration-system.flow-connector-picker` | The flow designer's connector picker mirrors GET /automation/connectors: same instances, declarative ones annotated, actions and their input schemas offered per pick | P2 | active | admin |
 | `integration-system.webhook-lifecycle` | Outbound webhooks are read from the registry (spec object→object_name, no sys_webhook row) and switched through the activation ledger, fire per trigger variant through the sys_http_delivery outbox with HMAC + timeout honored, redeliver terminal rows tenant-scoped via POST /api/v1/webhooks/redeliver, and reject retired trigger kinds | P1 | active | — |
+| `integration-system.webhook-test-send` | Setup's Send Test button on a webhook sends one test delivery through the outbox (egress guard, signing, custom headers, the delivery ledger) via POST /api/v1/webhooks/test and tells the operator whether the receiver accepted it | P2 | active | seeded admin (admin@objectos.ai / admin123), in Setup and over REST, a signed-in member without webhook administration (no edit access to sys_webhook) |
 | `integration-system.job-scheduled-run` | Job metadata schedules through every ScheduleSchema variant, executes with retry/timeout enforced, records sys_job/sys_job_run truth, and refuses the closed doors (id key, runtime create, missing handler) | P1 | active | — |
 | `integration-system.email-template-render` | Email templates resolve from the registry (no sys_email_template row since ADR-0131 D6/D10), resolve (name, locale) with en-US fallback, render {{path}} holes, gate on required variables and active:false, survive admin edits across redeploys — and the raw POST /api/v1/email/send door authenticates, requires manage_platform_settings, bounds sentBy, from, headers, organizationId and identityMail, refuses anonymous, and 400s malformed input | P2 | active | — |
 | `integration-system.notify-inbox-delivery` | The flow notify node delivers to the recipient's inbox (sys_inbox_message + receipt), readable and markable over /notifications, recipient-scoped — with unimplemented channels dead-lettering, never faking delivery | P1 | active | admin (to reassign the task), the assignee member (to read the inbox), a third member (for the scoping negative) |

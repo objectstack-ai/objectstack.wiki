@@ -4,9 +4,9 @@
 
 AI — agents, tools, skills, MCP
 
-19 active · 2 planned
+19 active · 6 planned
 
-## Planned (2)
+## Planned (6)
 
 The definition requires these capabilities and the platform does not verify them yet.
 They are skipped by every runner selector and reported as `planned` — never pass, fail or blocked.
@@ -15,6 +15,10 @@ They are skipped by every runner selector and reported as `planned` — never pa
 |---|---|---|---|---|
 | `ai.pending-action-held-approval` | An AI pending action held for an approver shows as 'Waiting for approval' in the chat and the AI approvals inbox, and resolves when the approver decides | P2 | planned | a member whose AI tool call is held for approval, the approver who decides it |
 | `ai.agent-overstep-refusal-trace` | An agent's refused write leaves a trace an administrator can read: a run_action or record write that a permission, exposure or confirmation gate refuses writes one bounded audit row naming the agent, the person, the door and the refusal code | P1 | planned | an agent acting for a member over MCP (key or OAuth client) whose write is refused, the administrator who reads the audit log afterwards |
+| `ai.agent-chain-bounds` | One agent’s write may start another agent, inside three bounds: an agent never starts itself again, a chain of agent runs stops at a cap, and runs of one agent on one record are rate-limited. Each refusal is recorded with its reason, and a signed-in person’s own decision in a paused flow ends the chain | P1 | planned | an administrator of a paid organization who sets two agents to run when a record of one object is saved, a member whose save starts the first agent, an approver who decides a paused flow step that sits between two agents |
+| `ai.agent-chain-fan-out` | A relay of agents that fans out across records stays inside what the agent-trigger record says bounds it: the chain cap bounds depth and the rate is per agent per record, so when each run creates or touches several records the runs of one chain multiply with depth. Every run of such a chain carries the one chain root, the total a tester counts from one save is bounded where the merged record says it is, and a run past that bound is refused with its reason | P1 | planned | an administrator of a paid organization who sets two agents and a record-creating flow between them, a member whose single save starts the first agent |
+| `ai.agent-background-run-quota-fail-closed` | A background agent run whose host cannot establish that the budget allows it is refused: when the background budget, or a store the check needs, cannot be read, the run is skipped with its reason, no model call is made, the save is unaffected, and no person’s conversation quota is charged in its place | P2 | planned | an administrator of a paid organization whose agent runs when a record is saved, a member whose save triggers it |
+| `ai.agent-background-run-free-plan-refused` | On the free plan a background agent run is visible but cannot be switched on: the trigger can be authored and read, switching the background run on is refused with the plan as the reason, the background status names the plan, a matching save starts no run, and after an upgrade only saves made from then on start runs | P2 | planned | an administrator of a free-plan organization, an administrator of a paid organization, as the control |
 
 ## Active (19)
 
