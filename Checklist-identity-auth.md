@@ -4,9 +4,9 @@
 
 Auth, login, identity
 
-38 active · 0 planned
+39 active · 0 planned
 
-## Active (38)
+## Active (39)
 
 | id | title | priority | status | personas |
 |---|---|---|---|---|
@@ -23,7 +23,8 @@ Auth, login, identity
 | `identity-auth.teams-bu-membership` | Teams and the Business Unit tree: memberships land real rows, and a BU placement widens/narrows a scoped persona's read along the tree | P2 | active | org admin, two members to place on a team, a scope-limited persona whose read follows the BU tree |
 | `identity-auth.self-service-password-reset` | Forgot-password: request → token captured at the dev mail transport → reset; old password refused, expired/reused token refused loudly | P1 | active | anonymous visitor (holds no session), the account owner (before and after reset) |
 | `identity-auth.oauth-app-consent-loop` | OAuth provider: register an app (secret shown once), run the authorization-code consent loop — approve mints tokens + a consent record, deny mints none | P2 | active | an org admin registering the OAuth client, the resource-owner user granting/denying consent |
-| `identity-auth.linked-accounts-social` | Linked accounts: link a social/OIDC identity through the redirect round-trip → a sys_account row appears in mine-view; unlink removes it; provider-less boot degrades honestly | P2 | active | a signed-in user linking a second identity, the same user after unlinking |
+| `identity-auth.linked-accounts-social` | Linked accounts: the Account app's Linked Accounts page lists the person's sign-in methods (the password row shown, never unlinkable); a served social/OIDC method links on the person's own press → a sys_account row; unlink removes it; a ?link= arrival and a refused signup_disabled sign-in lead there; a provider-less boot offers nothing to link | P2 | active | a signed-in user linking a second identity, the same user after unlinking |
+| `identity-auth.admin-unlink-account` | A platform administrator removes another person's linked sign-in method: the binding goes, the provider is recorded as unlinked, no session ends, one audit row names the administrator and the person is told; the password, the platform sign-in and the last sign-in way are refused | P2 | active | a platform administrator removing a wrong binding from another person, the person whose binding was removed, a signed-in member who is not a platform administrator |
 | `identity-auth.identity-import-wizard` | Admin CSV identity import: password-policy auto/temporary drive per-row credentials, imported users sign in, non-admins denied | P2 | active | platform admin (running the import), an imported user (signing in afterwards), a non-admin (forger) |
 | `identity-auth.two-factor-enrollment-reveal` | TOTP enrollment reveal: /two-factor/enable returns a parseable otpauth:// URI + backup codes, the declared reveal dialog's paths resolve against that exact shape, and the live re-reveal endpoint's behavior is recorded | P1 | active | a signed-in user with a known password enrolling their own second factor |
 | `identity-auth.two-factor-verify-to-activate` | Enrollment is inert until one correct TOTP verifies on the session lane — and the run records what sys_two_factor.verified actually carries in between | P1 | active | a signed-in user mid-enrollment (session lane), the same user at the sign-in challenge (cookie lane) |

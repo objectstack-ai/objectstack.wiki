@@ -4,7 +4,7 @@
 
 Records, lists, detail pages, forms
 
-56 active · 2 planned
+57 active · 2 planned
 
 ## Planned (2)
 
@@ -16,7 +16,7 @@ They are skipped by every runner selector and reported as `planned` — never pa
 | `records-forms.picklist-shared-across-objects` | One shared picklist on two objects: both are served the same resolved options, a package extension adds to both, a value outside the set is refused, and a locale switch relabels | P2 | planned | seeded admin (admin@objectos.ai / admin123) |
 | `records-forms.master-detail-child-follows-parent-currency` | A master_detail child's record-mode amount follows its parent's currency: it stores no code of its own, its home amount converts at the parent's code, and the parent's code locks while children hold amounts | P2 | planned | an app author modelling invoice lines in their invoice's currency, a user entering lines on a EUR invoice |
 
-## Active (56)
+## Active (57)
 
 | id | title | priority | status | personas |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ They are skipped by every runner selector and reported as `planned` — never pa
 | `records-forms.delete-behavior-matrix` | deleteBehavior matrix: set_null clears / member-removes, master_detail cascades, restrict answers 409 DELETE_RESTRICTED with the cascade remedy, required-FK set_null escalates to restrict | P1 | active | seeded admin (admin@objectos.ai / admin123) |
 | `records-forms.record-clone-contract` | Clone contract edges: enable.clone gate both ways (403 CLONE_DISABLED), overrides win but cannot forge readonly, bare-201 body per CloneDataResponseSchema, internal fields stripped from the response | P2 | active | seeded admin (admin@objectos.ai / admin123) — holds manage_metadata for the scratch-object PUT |
 | `records-forms.field-history-tracking` | Field-change values: an edit lands the ADR-0052 §5b old→new timeline summary with display values unless the object or field turns them off (#36290), and object-level enable.trackHistory gates the record page's sys_audit_log field-change read and derived history op both ways | P1 | active | seeded admin (admin@objectos.ai / admin123) |
-| `records-forms.import-transform-matrix` | Import mapping TransformType matrix: each of the 7 declared transforms does exactly its documented conversion, javascript is refused loudly at the door (no sandbox), format mismatch is a named 400 | P2 | active | seeded admin (admin@objectos.ai / admin123) — holds manage_metadata for scratch mapping PUTs |
+| `records-forms.import-transform-matrix` | Import mapping TransformType matrix: each of the 10 declared transforms does exactly its documented conversion, javascript is refused loudly at the door (no sandbox), format mismatch is a named 400 | P2 | active | seeded admin (admin@objectos.ai / admin123) — holds manage_metadata for scratch mapping PUTs |
 | `records-forms.predicate-relationship-traversal` | A validation rule reads a parent field one hop through a lookup | P1 | active | seeded admin (admin@objectos.ai / admin123), a member with create/edit on a child object and NO read on its lookup parent — who may not name that parent at all: a non-system write may name, in a lookup, only a record the caller's own read door returns. ⚠ No stock showcase persona is one (fixtures.knownGaps): acceptance[3] is scored on a scratch pair |
 | `records-forms.script-action-hook-refusal-toast` | A script action whose server-side hook refuses the write with a user-facing sentence answers a 4xx, the console shows exactly one error toast carrying that sentence, and the record is left unchanged | P2 | active | seeded admin (admin@objectos.ai / admin123) |
 | `records-forms.write-time-option-and-element-shape-judgement` | Write-time value judgement on v18: picking an option whose stored visibleWhen cannot be evaluated is refused (reason unevaluable), an import with createMissingOptions keeps an unmatched select value while a later PATCH sending it back is refused, an import dry run admits exactly what the write admits, and a malformed element in a multi-valued lookup is refused with its index | P2 | active | seeded admin (admin@objectos.ai / admin123) — the Default Organization owner and platform admin on a fresh boot |
@@ -76,6 +76,7 @@ They are skipped by every runner selector and reported as `planned` — never pa
 | `records-forms.master-detail-body-tables` | A master_detail child is a tab of its parent's record page by default; a parent field group naming it also draws it as a body table at that group's position — drawn when empty, capped with show-all, totalled by the server — and that page never pins its details in a left column | P1 | active | seeded admin (admin@objectos.ai / admin123), signed in through the form |
 | `records-forms.related-tab-arrangement` | A reader moves a related list's tab left or right and hides it from the tab's own menu, and 「更多」's 「恢复默认顺序」 brings the default back — kept per reader and object, in a drawer too; 详情, 附件, 审批 and 动态 never move | P2 | active | seeded admin (admin@objectos.ai / admin123), signed in through the form |
 | `records-forms.record-open-path-and-header` | An object's list opens a record one way — the name opens the full page, the hover icon beside it the side drawer — and the record's header is two rows: the way through the list (✕, ↑ ↓, 「第 N 条，共 M 条 · 视图名」) over the record (its name, chips and up to three actions), with the tabs right under it | P1 | active | seeded admin (admin@objectos.ai / admin123) |
+| `records-forms.time-budgets-100k-rows` | List, aggregate and 问数 answer within their time budgets at 100,000 rows: on one object holding 100,000 rows, the median of 5 warm requests is at most 500 ms for a list page with its total, 1,000 ms for a grouped aggregate and 2,000 ms for each 问数 tool call, for the admin and for a member who reads half the rows through private sharing, and every answer is the whole answer | P1 | active | the seeded dev admin (reads all 100,000 rows), a member minted by `qa-fixture.mjs contributor-member` and bound to qp_order_reader by the recipe (reads its own 49,984 rows through the private OWD) |
 
 ## Other (1)
 

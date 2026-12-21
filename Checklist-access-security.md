@@ -4,20 +4,18 @@
 
 Access, permissions, RLS/FLS, write-path guards
 
-46 active · 3 planned
+48 active · 1 planned
 
-## Planned (3)
+## Planned (1)
 
 The definition requires these capabilities and the platform does not verify them yet.
 They are skipped by every runner selector and reported as `planned` — never pass, fail or blocked.
 
 | id | title | priority | status | personas |
 |---|---|---|---|---|
-| `access-security.agent-background-run-account-ceiling` | A background agent run acts as its bound AI service account and as no one else, under the agent ceiling: it reads and writes only what that account’s own grants allow, a set raised to View All after assignment still shows it no other owner’s private record, and its writes name the account, the agent and the run | P1 | planned | the administrator who binds an AI service account to an agent and grants it, a member who owns a private record the account was never granted |
-| `access-security.agent-background-run-account-suspended` | A suspended or retired AI service account runs nothing in the background: a run about to start is skipped with the reason, a run in flight stops at its next data call, no other identity stands in, the save that triggered it succeeds, and saves made meanwhile are not replayed after reinstatement | P1 | planned | the administrator who suspends, reinstates or retires the account, a member whose save triggers the agent |
 | `access-security.agent-background-run-no-field-leak` | A background agent run shows its model and its write-back nothing from a field its account cannot read: the dispatch carries ids and no row, the run reads the record as the account, and a canary value in a hidden field appears in no model input, write-back, run row or log, even when the trigger condition reads that field | P1 | planned | the administrator who grants the account read on some fields of an object and not others, a member who saves a record holding a value in a field the account cannot read |
 
-## Active (46)
+## Active (48)
 
 | id | title | priority | status | personas |
 |---|---|---|---|---|
@@ -67,6 +65,8 @@ They are skipped by every runner selector and reported as `planned` — never pa
 | `access-security.cbp-master-read-opt-in` | A controlled_by_parent detail that declares sharing.controlledByParent.writeRequiresMasterRead lets whoever reads its master insert, update and delete it under the detail's own grants; without read on the master an insert is refused 403 and a stored row is hidden 404; a detail without the key still asks edit on the master; and the save door refuses the key off a detail or beside ownerMayEdit | P2 | active | admin (the seeded admin, admin@objectos.ai): authors the fixture and makes every admin call, reader: a member holding a set with read and View All on the master and full CRUD on both details; reads the master row and cannot edit it, blind: a member holding full CRUD on both details and no grant on the master object, hidden: a member holding read without View All on the master, whose private OWD hides the admin's master row, and full CRUD on both details, looker: a member who reads the master (read and View All) and holds READ alone on the opted-in detail |
 | `access-security.position-renamed-holder-carry` | A position renamed with renamedFrom carries its holders to the new name on a hot install or upgrade and on the per-item publish door, with no restart: the holders keep their access, a holder of an untouched position stays as it was, a repeat is idempotent, and a package never claims another package's position holders | P2 | active | admin (the seeded admin, admin@objectos.ai): authors the fixture and makes every admin call, pu1: a member holding the position the upgrade renames, pu2: a member holding the CONTROL position, which no release renames, pu3: a member holding the authored package's position for the publish-door leg |
 | `access-security.setup-nav-role-audience` | Each Setup role is shown the groups and entries its gates allow, in the ruled order, and finds a renamed entry by its old name only where its gates let it open the entry | P2 | active | platform admin (the seeded dev admin, admin_full_access), auditor: a member holding setup.access and view_all_audit_log and no manage_platform_settings (the separation-of-duties audit officer setup.app.ts names on group_audit_data) |
+| `access-security.agent-background-run-account-ceiling` | A background agent run acts as its bound AI service account and as no one else, under the agent ceiling: it reads and writes only what that account’s own grants allow, a set raised to View All after assignment still shows it no other owner’s private record, and its writes name the account, the agent and the run | P1 | active | the administrator who binds an AI service account to an agent and grants it, a member who owns a private record the account was never granted |
+| `access-security.agent-background-run-account-suspended` | A suspended or retired AI service account runs nothing in the background: a run about to start is skipped with the reason, a run in flight stops at its next data call, no other identity stands in, the save that triggered it succeeds, and saves made meanwhile are not replayed after reinstatement | P1 | active | the administrator who suspends, reinstates or retires the account, a member whose save triggers the agent |
 
 ## Other (1)
 

@@ -4,9 +4,9 @@
 
 Approvals — quorum, per-group sign-off (会签), inbox
 
-20 active · 0 planned
+21 active · 0 planned
 
-## Active (20)
+## Active (21)
 
 | id | title | priority | status | personas |
 |---|---|---|---|---|
@@ -30,3 +30,4 @@ Approvals — quorum, per-group sign-off (会签), inbox
 | `approvals.inbox-keyboard-flow` | Inbox keyboard flow: j/k and arrows move focus, Enter opens the request's page, x selects — and a/r quick-decide through the SAME server transition as the buttons, gated by quick-decidability | P2 | active | dev admin (pending approver on the seeded demo requests — several quick-decidable rows plus the dynamic-approval stage-1 row as the NOT-quick-decidable contrast) |
 | `approvals.request-page-reply-and-reader-visibility` | Approval requests on v18: the request record page serves record:approval_decision and a Reply action that lands in its timeline, `enable.approvalsVisibleToReaders` lets a plain record reader see the record's requests read-only (and only then), the generic /data door serves request rows by approvals visibility, and titles shown to a reader use only what that reader may read | P1 | active | seeded admin (admin@objectos.ai / admin123) — the Default Organization owner and platform admin on a fresh boot, org member — created by the admin with POST /api/v1/auth/admin/create-user (stock showcase self-registration is closed: audience posture invite_only answers sign-up 403 SELF_REGISTRATION_CLOSED); joins the Default Organization as `member`, not platform admin, and lands mustChangePassword:true, i.e. a HELD session until it changes its password (POST /api/v1/auth/change-password) |
 | `approvals.act-door-and-admin-rescue-slate` | Approvals on v18: the email action door /approvals/act works through the dispatcher exactly as the self-hosted mount (GET renders, POST redeems, a PUT neither door claims an ordinary 404 miss with no Allow header, a dead link a 200 page, a policy-held session not 403'd before the token), and an approval over an unstaffed position opens on the org administrators as ordinary approvers | P1 | active | seeded admin (admin@objectos.ai / admin123) — the Default Organization owner and platform admin on a fresh boot, org member — created by the admin with POST /api/v1/auth/admin/create-user (stock showcase self-registration is closed: audience posture invite_only answers sign-up 403 SELF_REGISTRATION_CLOSED); joins the Default Organization as `member`, not platform admin, and lands mustChangePassword:true, i.e. a HELD session until it changes its password (POST /api/v1/auth/change-password) |
+| `approvals.exclude-submitter-self-approval` | A step that declares excludeSubmitter refuses the submitter's own approval, and a step that does not allows it | P1 | active | the dev admin (admin@objectos.ai): submitter of a fresh expense report, sole holder of showcase_manager, and an override actor, Ada Auditor (demo), auditor.demo@example.com, password from demo-personas.ts: the finance group's holder (showcase_auditor) |
